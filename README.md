@@ -1,23 +1,38 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17"/>
-<img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8"/>
-<img src="https://img.shields.io/badge/Architecture-MVC%20%2B%20DAO-6C3483?style=for-the-badge" alt="MVC + DAO"/>
-<img src="https://img.shields.io/badge/Pattern-SOLID-27AE60?style=for-the-badge" alt="SOLID"/>
-<img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"/>
+<h1>
+  <br/>
+  🎙️ EchoDesk
+  <br/>
+</h1>
 
-<br/><br/>
-
-# 📋 Complaint Management System
-
-### A production-quality desktop application for managing complaints in an organization.
-### Built with **Java 17 · Java Swing · JDBC · MySQL 8** following strict **MVC architecture**, **DAO patterns**, and **SOLID principles**.
+<h3>A production-quality Complaint Management Desktop Application</h3>
+<p>Built with <strong>Java 17 · Java Swing · JDBC · MySQL 8</strong> following strict <strong>MVC architecture</strong>, <strong>DAO patterns</strong>, and <strong>SOLID principles</strong>.</p>
 
 <br/>
 
-[📖 Full Documentation](./DOCUMENTATION.md) · [🚀 Quick Start](#-quick-start) · [🏗️ Architecture](#%EF%B8%8F-architecture) · [✨ Features](#-features) · [🔐 Security](#-security)
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Architecture](https://img.shields.io/badge/Architecture-MVC%20+%20DAO-6C3483?style=for-the-badge)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
+[![SOLID](https://img.shields.io/badge/Principles-SOLID-27AE60?style=for-the-badge)](https://en.wikipedia.org/wiki/SOLID)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)]()
+
+<br/>
+
+[✨ Features](#-features) • [🏗️ Architecture](#%EF%B8%8F-architecture) • [🔐 Security](#-security) • [🚀 Quick Start](#-quick-start) • [🗄️ Database](#%EF%B8%8F-database-schema) • [📊 Stats](#-project-statistics)
+
+<br/>
 
 </div>
+
+---
+
+## 📖 What is EchoDesk?
+
+**EchoDesk** is a full-featured, enterprise-style **desktop Complaint Management System** built entirely in Java. It allows organizations to receive, track, assign, and resolve complaints — with role-based access for Admins, Employees, and Citizens.
+
+> Designed as a learning project demonstrating real-world **OOP**, **Design Patterns**, **JDBC**, and **Swing UI** craftsmanship.
 
 ---
 
@@ -29,15 +44,15 @@
 
 ### 🖥️ User Interface
 | Screen | Description |
-|---|---|
+|--------|-------------|
 | **Splash Screen** | Animated progress-bar with gradient background |
 | **Login** | SHA-256 hashed auth with show/hide toggle |
-| **Dashboard** | 4 stat cards, Java2D bar chart, activity feed |
+| **Dashboard** | Stat cards, Java2D bar chart, activity feed |
 | **Settings** | Dark / Light theme toggle |
 
 ### 📝 Complaint Lifecycle
 | Feature | Description |
-|---|---|
+|---------|-------------|
 | **Register** | Validated form — title, category, priority, dept |
 | **View & Filter** | Searchable table with double-click to open |
 | **Detail View** | Full metadata, status update, history timeline |
@@ -59,7 +74,7 @@
 
 ### 📊 Reporting
 | Feature | Description |
-|---|---|
+|---------|-------------|
 | **Reports** | Filter by status, priority, category, date |
 | **CSV Export** | UTF-8 BOM compliant export |
 | **Print** | Native OS print dialog integration |
@@ -72,7 +87,7 @@
 
 ## 🏗️ Architecture
 
-> The system follows a strict **3-Tier MVC + DAO** architecture ensuring complete separation of concerns between the Presentation, Business Logic, and Data Access layers.
+> EchoDesk follows a strict **3-Tier MVC + DAO** architecture, ensuring complete separation of concerns across all layers.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -106,8 +121,11 @@
 
 ### 📁 Project Structure
 
+<details>
+<summary><strong>Click to expand full directory tree</strong></summary>
+
 ```
-CMS/
+EchoDesk/
 ├── src/
 │   ├── Main.java                        # Entry point — L&F, DB check, Splash → Login
 │   ├── model/                           # Domain entities and enums
@@ -170,6 +188,8 @@ CMS/
     └── complaint_management.sql         # Full schema, seed data, views, triggers, procedures
 ```
 
+</details>
+
 ---
 
 ## 🧩 OOP & Design Patterns
@@ -177,7 +197,7 @@ CMS/
 ### Object-Oriented Concepts
 
 | Concept | Implementation |
-|---|---|
+|---------|---------------|
 | **Abstraction** | `Person` (abstract class), `IComplaint`, `IComplaintDAO`, `IUserDAO`, `IReport` |
 | **Encapsulation** | All fields are `private` with validated getters/setters in every model |
 | **Inheritance** | `Person → User → Admin / Employee / Citizen` class hierarchy |
@@ -213,7 +233,7 @@ Person (abstract)
 ## 🔐 Security
 
 | Security Feature | Implementation |
-|---|---|
+|------------------|---------------|
 | **Password Hashing** | SHA-256 via `MessageDigest` — plaintext is never stored |
 | **SQL Injection Prevention** | All queries use JDBC `PreparedStatement` with bound parameters |
 | **Input Sanitization** | `Validator` rejects SQL command keywords (`SELECT`, `DROP`, `UNION`, etc.) |
@@ -277,7 +297,7 @@ erDiagram
 ### Database Objects
 
 | Object | Name | Purpose |
-|---|---|---|
+|--------|------|---------|
 | **Stored Procedure** | `sp_assign_complaint` | Atomically assigns a complaint to an employee with full audit trail |
 | **Stored Procedure** | `sp_update_complaint_status` | Transitions status, logs history & activity within a DB transaction |
 | **Trigger** | `tr_after_complaint_insert` | Auto-logs complaint creation to `activity_log` on every INSERT |
@@ -289,7 +309,7 @@ erDiagram
 ### Prerequisites
 
 | Requirement | Version |
-|---|---|
+|-------------|---------|
 | Java JDK | 17+ |
 | MySQL Server | 8.0+ |
 | MySQL Connector/J | 8.x (JAR on classpath) |
@@ -325,7 +345,7 @@ public static final String PASSWORD = "root"; // ← update to match your passwo
 ### Step 3 — Compile
 
 ```bash
-# From the CMS/ root directory
+# From the project root directory
 javac -encoding UTF-8 -d bin \
   src/Main.java \
   src/model/*.java \
@@ -352,56 +372,51 @@ java -cp "bin;lib/mysql-connector-j-8.x.jar" Main
 
 ### Using an IDE *(recommended)*
 
-1. Open the `CMS/` folder as a project in IntelliJ IDEA / Eclipse.
+1. Open the project folder in **IntelliJ IDEA** / **Eclipse**.
 2. Mark `src/` as the **Sources Root**.
 3. Add `mysql-connector-j-8.x.jar` to the project's **classpath / module dependencies**.
 4. Set `Main` as the **Run Configuration** main class.
-5. Click **Run** ▶️
+5. Click **Run ▶️**
 
 ---
 
 ## 🔑 Default Credentials
 
-> These accounts are seeded by `complaint_management.sql`.
+> These accounts are seeded automatically by `complaint_management.sql`.
 
 | Username | Password | Role | Access Level |
-|---|---|---|---|
+|----------|----------|------|-------------|
 | `admin` | `Admin@123` | Administrator | Full system access — reports, assignments, user management |
 | `jsmith` | `Emp@123` | Employee | Assigned complaints — update status, add remarks |
 | `citizen` | `Citizen@123` | Citizen | Personal complaints — file, track, update profile |
 
+> ⚠️ **Change all default passwords** before deploying in any real environment.
+
 ---
 
-## 📦 Deployment
-
-To package the application for distribution:
+## 📦 Packaging & Deployment
 
 ```bash
 # 1. Create an executable JAR
-jar --create --file cms-app.jar --main-class=Main -C bin/ .
+jar --create --file echodesk.jar --main-class=Main -C bin/ .
 
 # 2. Run on any machine with JRE 17+
-java -cp "cms-app.jar;lib/mysql-connector-j-8.x.jar" Main
+java -cp "echodesk.jar;lib/mysql-connector-j-8.x.jar" Main
 ```
 
-> **Note**: Ensure the target machine has **Java 17 JRE** installed and network access to the MySQL server (default port `3306`).
+> **Note:** The target machine needs **Java 17 JRE** and network access to the MySQL server (default port `3306`).
 
 ---
 
 ## 📊 Project Statistics
 
-<table align="center">
-<tr>
-<td align="center"><strong>10</strong><br/><sub>Packages</sub></td>
-<td align="center"><strong>41</strong><br/><sub>Classes</sub></td>
-<td align="center"><strong>5</strong><br/><sub>Interfaces</sub></td>
-<td align="center"><strong>4</strong><br/><sub>DB Tables</sub></td>
-<td align="center"><strong>2</strong><br/><sub>Stored Procedures</sub></td>
-<td align="center"><strong>1</strong><br/><sub>DB Trigger</sub></td>
-<td align="center"><strong>4</strong><br/><sub>Design Patterns</sub></td>
-<td align="center"><strong>20</strong><br/><sub>Test Cases</sub></td>
-</tr>
-</table>
+<div align="center">
+
+| 📦 Packages | 🏛️ Classes | 🔗 Interfaces | 🗄️ DB Tables | ⚙️ Stored Procedures | 🔔 DB Triggers | 🧩 Design Patterns |
+|:-----------:|:----------:|:-------------:|:------------:|:--------------------:|:--------------:|:------------------:|
+| **10** | **41** | **5** | **4** | **2** | **1** | **4** |
+
+</div>
 
 ---
 
@@ -425,15 +440,17 @@ java -cp "cms-app.jar;lib/mysql-connector-j-8.x.jar" Main
 This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
 
 ```
-MIT License © 2026 CMS Development Team
+MIT License © 2026 — EchoDesk
 ```
 
 ---
 
 <div align="center">
 
-Made with ☕ Java · 💡 Swing · 🗄️ MySQL
+Made with ☕ **Java** · 🖥️ **Swing** · 🗄️ **MySQL**
 
-📖 For full technical documentation, class diagrams, UML, and stored procedures — see [DOCUMENTATION.md](./DOCUMENTATION.md)
+⭐ If you found this project useful, consider giving it a **star** on GitHub!
+
+📖 For full technical documentation, class diagrams, and UML — see [DOCUMENTATION.md](./DOCUMENTATION.md)
 
 </div>
