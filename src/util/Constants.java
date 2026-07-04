@@ -63,8 +63,8 @@ public final class Constants {
 
         private App() {}
 
-        public static final String NAME = "Complaint Management System";
-        public static final String SHORT_NAME = "CMS";
+        public static final String NAME = "EchoDesk";
+        public static final String SHORT_NAME = "EchoDesk";
         public static final String VERSION = "1.0.0";
         public static final String AUTHOR = "CMS Development Team";
         public static final String YEAR = "2024";
